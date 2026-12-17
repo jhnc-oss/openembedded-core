@@ -27,8 +27,8 @@ class PkgRootfs(Rootfs):
                         self.d.getVar('TARGET_VENDOR')
                         )
 
-        self.inc_rpm_image_gen = self.d.getVar('INC_RPM_IMAGE_GEN')
-        if self.inc_rpm_image_gen != "1":
+        self.inc_rpm_image_gen = bb.utils.to_boolean(self.d.getVar('INC_RPM_IMAGE_GEN'), False)
+        if not self.inc_rpm_image_gen:
             bb.utils.remove(self.image_rootfs, True)
         else:
             self.pm.recovery_packaging_data()
